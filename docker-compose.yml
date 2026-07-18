@@ -1,0 +1,17 @@
+services:
+  jupyter:
+    build: .
+    container_name: jupyter_training
+    ports:
+      - "8888:8888"
+    volumes:
+      - ~/metai-training:/tf/workspace
+    shm_size: 2g
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
